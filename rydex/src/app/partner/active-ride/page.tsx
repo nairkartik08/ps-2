@@ -163,7 +163,10 @@ export default function DriverRidePage() {
     const socket = getSocket();
     socket.emit("join-booking", booking._id);
     socket.on("driver-location", (d: any) => setDriverPos([d.latitude, d.longitude]));
-    return () => { socket.off("driver-location"); };
+    return () => { 
+      socket.off("driver-location"); 
+      socket.emit("leave-booking", booking._id);
+    };
   }, [booking?._id, booking?.status]);
 
   /* ── OTP HANDLERS ── */
