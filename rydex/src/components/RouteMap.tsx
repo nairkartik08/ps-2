@@ -149,16 +149,18 @@ export default function RouteMap({ pickup, drop, onDistance, onChange }: Props) 
   };
 
   useEffect(() => {
+    let ignore = false;
     setReady(false);
     setRoute([]);
     (async () => {
       const a = await geocode(pickup);
       const b = await geocode(drop);
-      if (!a || !b) return;
+      if (ignore || !a || !b) return;
       setP1(a); setP2(b);
       await loadRoute(a, b);
-      setReady(true);
+      if (!ignore) setReady(true);
     })();
+    return () => { ignore = true; };
   }, [pickup, drop]);
 
   const onDragPickup = async (lat: number, lon: number) => {
