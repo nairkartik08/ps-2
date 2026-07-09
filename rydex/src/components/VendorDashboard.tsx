@@ -407,10 +407,11 @@ function PricingModal({ open, onClose, pricing }: any){
                   type="file"
                   onChange={(e) => {
                     if (e.target.files?.[0]) {
+                      if (preview && preview.startsWith("blob:")) {
+                        URL.revokeObjectURL(preview);
+                      }
                       setImage(e.target.files[0]);
-                      setPreview(
-                        URL.createObjectURL(e.target.files[0])
-                      );
+                      setPreview(URL.createObjectURL(e.target.files[0]));
                     }
                   }}
                 />
@@ -423,7 +424,14 @@ function PricingModal({ open, onClose, pricing }: any){
 
             <div className="p-6 border-t flex gap-3">
               <button
-                onClick={onClose}
+                onClick={() => {
+                  if (preview && preview.startsWith("blob:")) {
+                    URL.revokeObjectURL(preview);
+                  }
+                  setImage(null);
+                  setPreview(pricing?.imageUrl || null);
+                  onClose();
+                }}
                 className="flex-1 border rounded-xl py-2"
               >
                 Cancel
