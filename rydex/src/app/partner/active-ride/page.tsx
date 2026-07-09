@@ -162,8 +162,9 @@ export default function DriverRidePage() {
     if (TERMINAL.includes(booking.status)) return;
     const socket = getSocket();
     socket.emit("join-booking", booking._id);
-    socket.on("driver-location", (d: any) => setDriverPos([d.latitude, d.longitude]));
-    return () => { socket.off("driver-location"); };
+    const handleLoc = (d: any) => setDriverPos([d.latitude, d.longitude]);
+    socket.on("driver-location", handleLoc);
+    return () => { socket.off("driver-location", handleLoc); };
   }, [booking?._id, booking?.status]);
 
   /* ── OTP HANDLERS ── */
