@@ -182,14 +182,23 @@ export default function CheckoutPage() {
 
   /* ── SOCKET ── */
   useEffect(() => {
+    if (!bookingId) return;
     const socket = getSocket();
-    socket.on("booking-updated", (data) => {
+    
+    socket.emit("join-booking", bookingId);
+    
+    const handleUpdate = (data: any) => {
       if (data.status === "awaiting_payment") setStatus("awaiting_payment");
       if (data.status === "rejected")         setStatus("rejected");
       if (data.status === "confirmed")        setStatus("confirmed");
-    });
-    return () => { socket.off("booking-updated"); };
-  }, []);
+    };
+    
+    socket.on("booking-updated", handleUpdate);
+    
+    return () => { 
+      socket.off("booking-updated", handleUpdate); 
+    };
+  }, [bookingId]);
 
   /* ── RESTORE ── */
   useEffect(() => {
