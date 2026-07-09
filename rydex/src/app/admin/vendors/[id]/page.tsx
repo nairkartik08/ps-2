@@ -31,9 +31,14 @@ export default function AdminVendorReviewPage() {
 
   useEffect(() => {
     async function load() {
-      const res = await axios.get(`/api/admin/vendors/${id}`);
-      setData(res.data.vendor);
-      setLoading(false);
+      try {
+        const res = await axios.get(`/api/admin/vendors/${id}`);
+        setData(res.data.vendor);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
     }
     load();
   }, [id]);
