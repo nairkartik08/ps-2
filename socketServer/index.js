@@ -59,6 +59,11 @@ socket.on("join-booking", (bookingId) => {
   socket.join(`booking-${bookingId}`);  // ← prefix add karo
 });
 
+socket.on("leave-booking", (bookingId) => {
+  console.log("leaving room:", `booking-${bookingId}`);
+  socket.leave(`booking-${bookingId}`);
+});
+
 socket.on("driver-location-update", (data) => {
   io.to(`booking-${data.bookingId}`)   // ✅ already sahi
     .emit("driver-location", {
